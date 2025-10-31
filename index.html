@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Employee Table</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Data (Randomly Generated)</h1>
+
+    <table id="employeeTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Salary ($)</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <button onclick="generateEmployees()">Generate New Data</button>
+
+    <script>
+        const names = ["Alice", "Bob", "Charlie", "David", "Eva", "Frank", "Grace", "Hannah", "Ivan", "Julia"];
+        const departments = ["HR", "Finance", "IT", "Marketing", "Sales", "Operations"];
+        const positions = ["Manager", "Analyst", "Engineer", "Executive", "Coordinator", "Assistant"];
+
+        function getRandomElement(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateEmployees(count = 10) {
+            const tbody = document.querySelector("#employeeTable tbody");
+            tbody.innerHTML = ""; // Clear existing data
+
+            for (let i = 1; i <= count; i++) {
+                const id = 1000 + i;
+                const name = getRandomElement(names);
+                const dept = getRandomElement(departments);
+                const pos = getRandomElement(positions);
+                const salary = (Math.random() * 50000 + 30000).toFixed(2);
+
+                const row = `<tr>
+                      <td>${id}</td>
+                      <td>${name}</td>
+                      <td>${dept}</td>
+                      <td>${pos}</td>
+                      <td>${salary}</td>
+                    </tr>`;
+                tbody.insertAdjacentHTML("beforeend", row);
+            }
+        }
+
+        // Generate on page load
+        generateEmployees();
+    </script>
+
+</body>
+
+</html>
